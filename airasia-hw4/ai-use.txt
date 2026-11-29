@@ -1,0 +1,23 @@
+--- HW3 & HW4 AI Use Log ---
+
+1. AI Tool Used:
+   Google Gemini
+
+2. Prompts Used:
+   - Uploaded HW3 and HW4 assignment specifications along with the AirAsia Requirements Document to build and extend the AirAsia Rewards Redemption System with SQLite/PDO Gift Card CRUD, authentication, session management, role-based authorization, customer management, customer profile viewing, and transactional gift card redemption.
+   - Requested troubleshooting for CLI vs. browser relative path resolution in tests/validation-tests.php and clean packaging of all updated project files.
+
+3. How AI Supported My Work:
+   - Designed the SQLite schema (USER, ACCOUNT, GIFTCARD, REDEMPTION) and seed scripts matching the AirAsia Requirements Document.
+   - Implemented PDO prepared statements, server-side validation functions, shared header/nav/footer templates, and safe HTML output via htmlspecialchars().
+   - Built login.php, authenticate.php, logout.php, includes/auth.php, includes/authorization.php, cust-add.php, customer-profile.php, redeem.php, and process-redemption.php with atomic PDO transactions and rollback handling.
+   - Helped organize the validation test harness, Use Case Traceability table, and test report.
+
+4. One AI Suggestion Tested, Revised, or Rejected:
+   - In tests/validation-tests.php, the initial relative require_once '../includes/validation.php' worked in the browser but failed when invoked from the project root in the terminal. I revised it to use __DIR__ . '/../includes/validation.php' so the test harness works consistently from both CLI and browser.
+   - I also ensured failed login attempts in authenticate.php never initiate a session prior to redirecting back to login.php, and added graceful foreign-key error handling in card-delete.php in case a Gift Card is referenced by an existing redemption record.
+
+5. How I Verified the Final Code and Database Behavior:
+   - Verified database schema, record counts (5 USER/ACCOUNT rows, 20 GIFTCARD rows), and salted bcrypt password hashes using sqlite3 queries.
+   - Ran tests/validation-tests.php in both the Codespaces terminal and browser to confirm all validation tests pass.
+   - Manually executed test cases T01 through T16 in GitHub Codespaces, including testing Admin and Customer logins, invalid credentials, unauthenticated direct URL access, Customer direct URL access to Admin pages (confirming HTTP 403 Access Denied), creating a new customer with a hashed password, and confirming both a successful transactional redemption and a rolled-back insufficient-points attempt.
