@@ -1,5 +1,3 @@
---- HW3 & HW4 AI Use Log ---
-
 1. AI Tool Used:
    Google Gemini
 

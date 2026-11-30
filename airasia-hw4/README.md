@@ -1,33 +1,4 @@
-# AirAsia Rewards Redemption System (HW4)
-
-A PHP and SQLite web application implementing the AirAsia Rewards Redemption System with authentication, PHP session management, server-side role-based authorization, Gift Card CRUD management, customer creation, customer profiles, and transactional gift card redemption.
-
-## Setup & Running in GitHub Codespaces
-
-1. Start the PHP built-in development server from the project root:
-   ```bash
-   php -S 0.0.0.0:8000
-   ```
-2. Open `login.php` in your browser.
-3. To rebuild the SQLite database from scratch at any time:
-   ```bash
-   rm -f database/rewards.db
-   sqlite3 database/rewards.db < database/schema.sql
-   sqlite3 database/rewards.db < database/seed.sql
-   ```
-4. To run the validation test harness from the terminal:
-   ```bash
-   php tests/validation-tests.php
-   ```
-
-## Test Accounts
-
-| Role | Username | Password | Starting Points |
-|------|----------|----------|-----------------|
-| Admin | `bsmith` | `mysecret` | 10,000 |
-| Customer | `pjones` | `acrobat` | 6,000 |
-
-All passwords are stored as salted bcrypt hashes in `database/rewards.db` and `database/seed.sql`.
+# AirAsia Rewards Redemption System
 
 ## Use Case Traceability
 
